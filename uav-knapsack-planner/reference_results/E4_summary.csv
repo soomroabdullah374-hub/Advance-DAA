@@ -1,0 +1,9 @@
+scenario,gamma,runs,feasible,odp_viol_mean,modp_viol_runs,modp_viol_max,safe_viol_runs,safe_viol_max,modp_reward_vs_odp,safe_reward_vs_odp,late
+none,1.0,10,10,0,0,0,0,0,0.993,1.0,0
+none,0.9,10,10,11.11,10,6.15,0,0,0.899,0.891,0
+none,0.8,10,10,25.0,10,16.26,0,0,0.808,0.736,0
+none,0.7,10,10,42.86,10,27.2,0,0,0.677,0.613,0
+TA+EU+EoR,1.0,10,10,0,0,0,0,0,0.979,1.0,0
+TA+EU+EoR,0.9,10,10,11.11,10,11.11,0,0,0.908,0.725,0
+TA+EU+EoR,0.8,10,9,25.0,9,24.1,0,0,0.814,0.357,0
+TA+EU+EoR,0.7,10,0,42.86,0,0,0,0,,,0

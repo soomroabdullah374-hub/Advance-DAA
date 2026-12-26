@@ -1,0 +1,46 @@
+name: UAV knapsack experiments
+
+on:
+  push:
+    paths:
+      - "uav-knapsack-planner/**"
+      - ".github/workflows/uav-knapsack-experiments.yml"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "quick (about 1 min) or full (about 15 min, checked against the report)"
+        default: full
+        type: choice
+        options: [full, quick]
+
+jobs:
+  experiments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: uav-knapsack-planner
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install matplotlib
+      - name: UAV knapsack experiments
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "quick" ]; then
+            python run_experiments.py --quick | tee run.log
+          else
+            python run_experiments.py | tee run.log
+          fi
+      - run: python make_figures.py
+      - name: Compare with the report's results (full run only)
+        if: github.event.inputs.mode != 'quick'
+        run: python compare_results.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: |
+            uav-knapsack-planner/results/
+            uav-knapsack-planner/run.log
