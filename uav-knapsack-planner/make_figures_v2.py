@@ -26,7 +26,7 @@ for ax, n in zip(axes, ns):
     ax.set_ylim(0, 1.05); ax.axhline(1, color="#999", lw=.6, ls=":")
     ax.set_title(f"n = {n}", fontsize=9)
 axes[0].set_ylabel("mean reward / exact optimum")
-axes[0].legend(frameon=False, fontsize=7, loc="lower left")
+fig.legend(*axes[0].get_legend_handles_labels(), frameon=False, fontsize=7.5, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.06))
 fig.savefig(os.path.join(F, "fig6_lookahead_ratio.png")); plt.close(fig)
 
 # Fig 7: per-instance scatter, paper ratio vs lookahead ratio
