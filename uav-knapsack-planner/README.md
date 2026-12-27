@@ -23,3 +23,23 @@ python make_figures.py
 python compare_results.py        # full run only
 ```
 Every modelling choice the paper leaves open is marked `# ASSUMPTION` in `uavplan.py`.
+
+## New: online lookahead planner (`planners_v2.py`)
+`plan2(I, use_angle, kc2=None, safe=False)` is a new **online** planner that sees
+exactly what the paper's ODP sees at each step (the tasks reachable from the
+current point, their weather and the next waypoint). Instead of taking the single
+task with the best reward-per-second, it plans the best short tour through up to
+4 of the 8 most promising visible tasks, flies only the first leg, then looks again.
+Unknown legs inside the tour are estimated from the weather seen so far (25th
+percentile); a small time penalty (beta = 0.5 x the average reward rate on offer)
+stops it from spending too much time for too little reward.
+
+* It never misses a deadline and, with `safe=True`, never breaks the distance budget:
+  every real move is checked with exact times and distances, estimates only rank choices.
+* Settings were tuned only on seeds 100-114; all reported numbers use seeds 0-19.
+
+```
+python run_v2_experiments.py      # or --quick ; writes results_v2/
+python make_figures_v2.py
+python compare_results.py results_v2 reference_results_v2
+```

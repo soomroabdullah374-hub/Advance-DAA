@@ -1,17 +1,20 @@
-"""Checks a new run in results/ against reference_results/ (the run used in
-the report). Timing columns are skipped, since times always vary a little.
+"""Checks a new run against the reference run used in a report.
+    python compare_results.py                                  # results/ vs reference_results/
+    python compare_results.py results_v2 reference_results_v2  # lookahead experiments
+Timing columns are skipped, since times always vary a little.
 Exit code 1 if any other value differs."""
 import csv, glob, os, sys
 
-TIMING = {"dp_s", "bf_s", "odp_ms"}
+NEW, REF = (sys.argv[1], sys.argv[2]) if len(sys.argv) > 2 else ("results", "reference_results")
+is_timing = lambda k: k in {"dp_s", "bf_s"} or "ms" in k.split("_")
 bad = 0
-for ref in sorted(glob.glob("reference_results/*.csv")):
-    new = os.path.join("results", os.path.basename(ref))
+for ref in sorted(glob.glob(os.path.join(REF, "*.csv"))):
+    new = os.path.join(NEW, os.path.basename(ref))
     if not os.path.exists(new):
         print(f"MISSING  {new}"); bad += 1; continue
     a, b = list(csv.DictReader(open(ref))), list(csv.DictReader(open(new)))
     diffs = [(i, k, x[k], y.get(k)) for i, (x, y) in enumerate(zip(a, b))
-             for k in x if k not in TIMING and x[k] != y.get(k)]
+             for k in x if not is_timing(k) and x[k] != y.get(k)]
     if len(a) != len(b):
         diffs.append(("rows", len(a), len(b), ""))
     print(f"{'OK  ' if not diffs else 'DIFF'}  {os.path.basename(ref)}: {len(a)} rows, {len(diffs)} differences")

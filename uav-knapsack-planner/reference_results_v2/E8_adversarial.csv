@@ -1,0 +1,8 @@
+family,param,paper_ratio,lookahead_ratio,threshold_ratio
+two-task,100,0.1,1.0,
+two-task,1000,0.01,1.0,
+two-task,10000,0.001,1.0,
+stream,5,0.208,0.208,0.802
+stream,10,0.109,0.109,0.802
+stream,20,0.0595,0.0595,0.802
+stream,40,0.0348,0.0348,0.802

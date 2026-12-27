@@ -1,0 +1,6 @@
+scenario,gamma,runs,paper_modp_over_runs,paper_modp_over_max,safe_greedy_over_runs,safe_lookahead_over_runs,safe_greedy_mean,safe_lookahead_mean,safe_greedy_worst,safe_lookahead_worst,late
+none,0.9,20,6,8.96,0,0,0.735,0.781,0.57,0.562,0
+none,0.8,19,7,25.61,0,0,0.688,0.703,0.443,0.454,0
+none,0.7,17,7,25.89,0,0,0.665,0.728,0.492,0.485,0
+TA+EU+EoR,0.9,15,4,15.36,0,0,0.719,0.763,0.25,0.25,0
+TA+EU+EoR,0.8,5,1,7.16,0,0,0.603,0.586,0.102,0.102,0
