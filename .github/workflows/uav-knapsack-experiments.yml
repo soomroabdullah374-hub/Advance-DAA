@@ -76,3 +76,35 @@ jobs:
           path: |
             uav-knapsack-planner/results_v2/
             uav-knapsack-planner/run_v2.log
+
+  slr:
+    # Final methodology SLR (planners_v3.py): experiments E10-E14
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: uav-knapsack-planner
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install matplotlib
+      - name: SLR experiments
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "quick" ]; then
+            python run_v3_experiments.py --quick | tee run_v3.log
+          else
+            python run_v3_experiments.py | tee run_v3.log
+          fi
+      - run: python make_figures_v3.py
+      - name: Compare with the paper's results (full run only)
+        if: github.event.inputs.mode != 'quick'
+        run: python compare_results.py results_v3 reference_results_v3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-slr
+          path: |
+            uav-knapsack-planner/results_v3/
+            uav-knapsack-planner/run_v3.log

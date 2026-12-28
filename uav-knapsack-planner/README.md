@@ -43,3 +43,19 @@ python run_v2_experiments.py      # or --quick ; writes results_v2/
 python make_figures_v2.py
 python compare_results.py results_v2 reference_results_v2
 ```
+
+## Final methodology: SLR (`planners_v3.py`)
+`plan3(I, use_angle, kc2=None, safe=True)` = **S**afe, stochastic **L**ookahead with a
+th**R**eshold guard. On top of the v2 lookahead it adds:
+* weather scenarios: unseen legs are scored over 5 quantiles of the weather seen so far,
+  and a tour only earns the part that still reaches the waypoint in time;
+* an edge check (a planned leg must be shorter than the edge radius);
+* a ZCL threshold guard on the task actually serviced (worst-case safety net);
+* a distance price that rises as the distance budget gets tight.
+
+```
+python run_v3_experiments.py      # E10-E14, about 12 min; --quick for 10 s
+python make_figures_v3.py
+python compare_results.py results_v3 reference_results_v3
+```
+Tuned on seeds 100-129 only; all reported numbers use seeds 0-19.

@@ -3,3 +3,5 @@ __pycache__/
 run.log
 results_v2/
 run_v2.log
+results_v3/
+run_v3.log

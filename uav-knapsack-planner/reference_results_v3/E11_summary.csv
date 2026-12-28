@@ -1,0 +1,9 @@
+scenario,gamma,runs,paper_modp_mean,paper_modp_over_runs,paper_modp_over_max,safe_modp_mean,safe_modp_over_runs,safe_modp_over_max,lookahead_v2_mean,lookahead_v2_over_runs,lookahead_v2_over_max,slr_mean,slr_over_runs,slr_over_max
+none,0.9,20,0.636,6,8.96,0.735,0,0,0.781,0,0,0.871,0,0
+none,0.8,19,0.53,7,25.61,0.688,0,0,0.703,0,0,0.771,0,0
+none,0.7,17,0.336,7,25.89,0.665,0,0,0.728,0,0,0.792,0,0
+EU,0.9,20,0.432,6,24.06,0.681,0,0,0.716,0,0,0.784,0,0
+EU,0.8,13,0.325,5,9.26,0.671,0,0,0.721,0,0,0.763,0,0
+EU,0.7,3,0.256,1,15.02,0.656,0,0,0.615,0,0,0.615,0,0
+TA+EU+EoR,0.9,15,0.344,4,15.36,0.719,0,0,0.763,0,0,0.714,0,0
+TA+EU+EoR,0.8,5,0.229,1,7.16,0.603,0,0,0.586,0,0,0.586,0,0
