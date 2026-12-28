@@ -40,8 +40,8 @@ ks = ["safe_modp", "lookahead_v2", "slr"]
 for j, k in enumerate(ks):
     ax.bar([i + (j - 1) * 0.27 for i in range(len(S))], [float(r[k + "_mean"]) for r in S], 0.27, color=COL[k], label=LAB[k])
 ax.set_xticks(range(len(S))); ax.set_xticklabels(lab, fontsize=6)
-ax.set_ylabel("reward / budget-constrained optimum"); ax.set_ylim(0, 1)
-ax.legend(frameon=False, fontsize=6.5, loc="lower left")
+ax.set_ylabel("reward / constrained optimum"); ax.set_ylim(0, 1)
+ax.legend(frameon=False, fontsize=6.5, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.13))
 fig.savefig(os.path.join(F, "figB_budget.png")); plt.close(fig)
 
 # Fig C: ablation
